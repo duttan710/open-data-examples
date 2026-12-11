@@ -1,0 +1,17 @@
+Database: GTDB
+Link: https://data.ace.uq.edu.au/public/gtdb/data/releases/release226/
+
+Data Acquisition & Processing Steps:
+
+Step 1. Download
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release226/226.0/genomic_files_reps/gtdb_genomes_reps_r226.tar.gz
+# Downloads the representative genomes archive for GTDB release 226.0.
+
+Step 2. Extraction
+tar -zxvf gtdb_genomes_reps_r226.tar.gz
+# Extracts the archive into the directory: gtdb_genomes_reps_r226/
+
+Step 3. Concatenation
+cd gtdb_genomes_reps_r226/database/GCF/FASTA_compile
+bash concat_db11.sh
+# Compiles all individual .fna files in the GCF FASTA_compile directory into a single master file (GTDB_GCF_all.fna).

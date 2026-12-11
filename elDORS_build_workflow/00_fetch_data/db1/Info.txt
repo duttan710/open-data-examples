@@ -1,0 +1,7 @@
+Database: NCBI nt
+Link: https://ftp.ncbi.nlm.nih.gov/blast/db/
+
+############
+#You can download and extract the db1 (NCBI nt) database using the following commands respectively
+#bash download_db1.sh 
+#bash curate_db1.sh

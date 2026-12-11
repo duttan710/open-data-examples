@@ -1,0 +1,8 @@
+Database: Greengenes2
+Link: https://ftp.microbio.me/greengenes_release/2024.09/
+
+Data Acquisition & Processing Steps:
+
+Step 1. Download & Extraction
+bash download_db13.sh
+# Downloads 2024.09.seqs.fna.gz via wget and decompresses it with gunzip into 2024.09.seqs.fna (standard FASTA format; no concatenation required).

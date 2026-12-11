@@ -1,0 +1,4 @@
+Database: Rfam
+Link: Version included in elDORS, can be downloded from  http://ftp.ebi.ac.uk/pub/databases/Rfam/15.0/fasta_files, using script download_db6.sh 
+
+If you want to download the latest update of the database: http://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/fasta_files/

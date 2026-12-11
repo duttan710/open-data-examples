@@ -1,0 +1,2 @@
+Database: NCBI env_nt (v4, v5)
+Link: https://ftp.ncbi.nlm.nih.gov/blast/db/v4/ , https://ftp.ncbi.nlm.nih.gov/blast/db/v5/

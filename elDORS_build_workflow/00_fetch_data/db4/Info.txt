@@ -1,0 +1,6 @@
+Database: NCBI patnt
+Option1 script: Link ftp://ftp.ncbi.nlm.nih.gov/blast/db/
+Option2 script: https://ftp.ncbi.nlm.nih.gov/blast/db/v5/
+Both links and scripts will download the same database version)
+Option3 script: Automated download using NCBI's update_blastdb.pl utility 
+

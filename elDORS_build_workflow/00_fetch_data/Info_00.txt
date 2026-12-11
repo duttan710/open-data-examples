@@ -1,0 +1,1 @@
+#Use the instructions and scripts provided within the individual db1-db14 directories to fetch (download, extract, concatenate as per requirement) the component databases included in elDORS_raw (v1) 

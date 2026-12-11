@@ -1,0 +1,23 @@
+Database: gcMeta
+Link: https://gcmeta.wdcm.org/
+
+Data Acquisition & Processing Steps:
+
+Step 1. Download
+bash download_db9.sh
+# Downloads the component MAG .tar.gz files via FTP using multi-threaded aria2c.
+
+Step 2. Aggregation & Extraction
+mkdir -p gcMeta_files
+for f in *.tar.gz; do tar -zxvf "$f" -C gcMeta_files/; done
+
+Step 3. Concatenation
+bash concat.sh
+# Concatenates the individual extracted .fa files into a single master fasta file (gcMeta_all.fna) using an optimized 'cat' command.
+
+--------------------------------------------------
+Notes:
+
+* CPU & Network Threads: The `download_db9.sh` script is configured to use 16 concurrent connections per file. If you encounter server rejections or have a limited connection, lower the thread count variable inside the script.
+
+* Regional Network Restrictions: The FTP servers hosting these files (download.nmdc.cn) may be restricted by certain institutional firewalls or regional geographic network policies. 

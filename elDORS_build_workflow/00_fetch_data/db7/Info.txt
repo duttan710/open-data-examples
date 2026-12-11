@@ -1,0 +1,2 @@
+Database: MGnify
+Link: https://ftp.ebi.ac.uk/pub/databases/metagenomics/mgnify_genomes/

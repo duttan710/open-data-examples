@@ -1,0 +1,14 @@
+Database: TARA Ocean Metagenome
+Link: https://figshare.com/articles/dataset/The_Reconstruction_of_2_631_Draft_Metagenome-Assembled_Genomes_from_the_Global_Oceans/5188273/13
+
+Step 1. Download
+You can manually download TOBG-GENOMES.tar.gz using a preferred browser, from the link to the file https://figshare.com/ndownloader/files/8849371 and place it in this directory.
+
+
+Step 2. Extraction
+tar -zxvf TOBG-GENOMES.tar.gz
+# Extracts the draft metagenome-assembled genomes into individual FASTA files.
+
+Step 3. Concatenation
+# Concatenate the extracted FASTA files into a single master database file.
+bash concat_db1.sh

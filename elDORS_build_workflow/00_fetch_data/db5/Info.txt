@@ -1,0 +1,3 @@
+Database: RNAcentral
+Link: Version included in elDORS can be downloaded from https://ftp.ebi.ac.uk/pub/databases/RNAcentral/releases/24.0/sequences/ using script download_db5_release24.0.sh
+If you want to download the latest update of the database: https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/sequences/ using script download_db5.sh

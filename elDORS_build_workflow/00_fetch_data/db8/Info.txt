@@ -1,0 +1,14 @@
+Database: IMG/VR (DOE/JGI)
+Version: IMG_VR_2022-12-19_7
+Portal Link: https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html
+
+
+Manual Download Instructions:
+1. Log in to the JGI Data Portal
+2. Download the following required files:
+   - IMGVR_all_nucleotides.fna.gz
+   - IMGVR_all_Sequence_information.tsv
+   - IMGVR_all_Host_information.tsv
+   - README.txt
+3. Execute the curation script to prepare the FASTA sequence database:
+   bash curate_db8.sh

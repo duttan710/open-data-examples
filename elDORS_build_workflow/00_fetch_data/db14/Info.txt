@@ -1,0 +1,15 @@
+Database: MARS (db14)
+Link: https://ngdc.cncb.ac.cn/omix/release/OMIX003037
+
+
+Data Acquisition & Processing Steps:
+
+Step 1. Download
+bash download_db14.sh
+# Downloads the 30 split archive files (OMIX003037-01.tgz through OMIX003037-30.tgz) sequentially via wget.
+
+Step 2. Extraction
+bash extract_db14.sh
+# Iterates through all 30 .tgz archives and decompresses them using tar. 
+# This produces exactly 150 individual .fasta files (MARS_000.fasta through MARS_149.fasta)
+# Note: These files are intentionally kept separate; no concatenation step is performed to better tackle the next step (hierarchical deduplication) 

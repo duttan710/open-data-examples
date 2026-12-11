@@ -1,0 +1,10 @@
+Database: GWH
+Link: https://download.cncb.ac.cn/gwh/
+
+Step 1. In the Individual_component_files_download folder, within each component folder, you can run the respective download and extract scripts to get the combined fasta file for each component database (from GWH).
+
+Step 2. Use the concat_db10.sh script to combine the componenet databases and get the GWH_all_genomes.fasta file
+
+Note:
+* Regional Network Restrictions: The source hosting this database (download.cncb.cn) may be restricted by certain institutional firewalls or regional geographic network policies.
+
