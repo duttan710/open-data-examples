@@ -1,0 +1,23 @@
+name: elDORS_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # Base requirements (recommended)
+  - python>=3.10
+
+  # Command-line data retrieval and extraction
+  - wget
+  - curl
+  - tar
+  - gzip
+  - p7zip
+
+  # Bioinformatics tools (Optional if you are using standalone system installations)
+  # Conda will install these for convenience so they are available inside the environment.
+  - bioconda::seqkit=2.10.0
+  - bioconda::mmseqs2=16.747c6
+
+  # Note: The custom Python scripts in this build workflow 
+  # (e.g., standard libraries for hashlib, multiprocessing) are fully covered by base Python.
