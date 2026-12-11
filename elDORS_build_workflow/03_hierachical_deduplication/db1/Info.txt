@@ -1,0 +1,2 @@
+#First database on Table S1. Dutta, N., & Vicens, Q. (2026). elDORS - An elevated Database Of RNA Sequences. [PREPRINT] bioRxiv. https://www.biorxiv.org/content/10.64898/2026.07.10.737016v1.
+# Hierarchical deduplication step is not required for db1

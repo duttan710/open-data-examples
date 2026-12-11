@@ -1,0 +1,11 @@
+#Run hierachical deduplication (query db5 and targets db4, db3, db2b, db2a and db1)
+#The query input for this is the fasta file after 100% duplicates removed (i.e. after internal deduplication) 
+
+#you can change the paths to the query and target databases
+python3 run_hierarchical_deduplication.py -q Output_non_red_db5.fasta -t ../db4/Output_query_db4_nonred.fasta ../db3/Output_query_db3_nonred.fasta ../db2/db2b/Output_query_db2b_nonred.fasta ../db2/db2a/Output_query_db2a_nonred.fasta ../db1/nt_nodup_processed.fasta -o Output_query_db5_nonred.fasta
+
+
+#Calculate the database statistics for db5 after hierarchical deduplication
+
+python3 calculate_db5_stats.py #you can use the same script used in step 02_internal_deduplication to calculate the statistics for the database after the hierarchical deduplication step, changing the name of the input fasta file
+

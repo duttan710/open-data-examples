@@ -1,0 +1,23 @@
+#Due to the massive 1.5TB size of a fully concatenated db14, hierarchical deduplication is performed in a split two-phase process to manage memory and storage.
+
+#Phase 1: Run hierarchical deduplication on all 150 individual MARSv1.0 FASTA files (queries) against targets (db13 through db1)
+#The loop processes MARS_000.fasta through MARS_149.fasta individually.
+for file in MARS_*.fasta; do
+    filename=$(basename "$file" .fasta)
+    python3 run_hierarchical_deduplication.py -q "$file" -t ../db13/Output_query_db13_nonred.fasta ../db12/Output_query_db12_nonred.fasta ../db11/Output_query_db11_nonred.fasta ../db10/Output_query_db10_nonred.fasta ../db9/Output_query_db9_nonred.fasta ../db8/Output_query_db8_nonred.fasta ../db7/Output_query_db7_nonred.fasta ../db6/Output_query_db6_nonred.fasta ../db5/Output_query_db5_nonred.fasta ../db4/Output_query_db4_nonred.fasta ../db3/Output_query_db3_nonred.fasta ../db2/db2b/Output_query_db2b_nonred.fasta ../db2/db2a/Output_query_db2a_nonred.fasta ../db1/nt_nodup_processed.fasta -o "Output_non_red_${filename}.fasta"
+done
+
+#Phase 2: Merge the 150 intermediate non-redundant output files into a single file
+cat Output_non_red_MARS_*.fasta > Output_query_db14_individual_nonred_merged.fasta
+
+#Phase 3: Run a final pass of hierarchical deduplication using the newly merged file as the query against targets (db13 through db1)
+python3 run_hierarchical_deduplication.py -q Output_query_db14_individual_nonred_merged.fasta -t ../db13/Output_query_db13_nonred.fasta ../db12/Output_query_db12_nonred.fasta ../db11/Output_query_db11_nonred.fasta ../db10/Output_query_db10_nonred.fasta ../db9/Output_query_db9_nonred.fasta ../db8/Output_query_db8_nonred.fasta ../db7/Output_query_db7_nonred.fasta ../db6/Output_query_db6_nonred.fasta ../db5/Output_query_db5_nonred.fasta ../db4/Output_query_db4_nonred.fasta ../db3/Output_query_db3_nonred.fasta ../db2/db2b/Output_query_db2b_nonred.fasta ../db2/db2a/Output_query_db2a_nonred.fasta ../db1/nt_nodup_processed.fasta -o Output_query_db14_nonred.fasta
+
+#Calculate the database statistics for db14 after the final hierarchical deduplication
+python3 calculate_db14_stats.py #you can use the same script used in step 02_internal_deduplication to calculate the statistics for the database after the hierarchical deduplication step, changing the name of the input fasta file
+
+#Standardize the merged MARS_additional database (replace U residues with T; any non-standard residues (i.e., other than A/T/G/C), including dashes, gaps, and other characters, with ‘N) and subject this processed database to internal redundancy removal. 
+
+python3 standardize_residues.py Output_query_db14_nonred.fasta Output_query_db14_nonred_processed.fasta
+
+python3 db14_deduplication.py -i Output_query_db14_nonred_processed.fasta -o Output_non_red_db14_nonred_processed_nodup.fasta

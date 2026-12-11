@@ -1,0 +1,3 @@
+# Step 03 
+
+In this step we follow a hierarchical approach reported in Chen et al (2024) for ensuring data provenance and removing 100% duplicated sequences (hierarchically) from a database (query) in Table S1 against the (target/targets) database/databases that are listed above it.
