@@ -1,0 +1,5 @@
+#Use this python script to standardlize the residues 
+#First, U residues (if present) are replaced with T residues, followed by the replacement of any non-standard residues (i.e., other than A/T/G/C), including dashes and gaps, with ‘N’. 
+Usage: python3 standardize_residues.py <input.fasta> > <output.fasta>
+
+Example: python3 standardize_residues.py Rfam.fasta Rfam_processed.fasta
