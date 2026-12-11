@@ -1,0 +1,19 @@
+#Calculate the database statistics for db9
+
+python3 calculate_db9_stats.py #you can use the same script to calculate the statistics for the database before and after the internal deduplication step
+
+#Run internal deduplication for db9
+
+bash deduplicate_with_seqkit.sh gcMeta_all_processed.fasta
+
+# Note: deduplicate_with_seqkit.sh strictly requires the standalone 'seqkit' binary 
+# to be present in the current working directory (./seqkit).
+#
+# To obtain the SeqKit executable for Linux (64-bit):
+#   1. Download the latest release of the pre-compiled binary from GitHub Releases:
+#      wget https://github.com/shenwei356/seqkit/releases/download/v2.14.0/seqkit_linux_amd64.tar.gz #modify the link to download desired or latest released version
+#   2. Extract the executable into this directory:
+#      tar -zxvf seqkit_linux_amd64.tar.gz
+#   3. Ensure it has execution permissions:
+#      chmod +x seqkit
+#

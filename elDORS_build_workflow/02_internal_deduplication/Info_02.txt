@@ -1,0 +1,5 @@
+# Step 02 internal deduplication
+We utilized seqKit (using the bash script: deduplicate_with_seqkit.sh) to remove duplicate (100%) sequences (i.e., internal redundancy removal) from the databases: Rfam (db6), RNAcentral (db5), GTDB (db11), Geengenes2 (db13), IMG-VR (db8), gcMeta (db9), TARA ocean metagenome (db12), NCBI tsa_nt (db3), and NCBI patnt (db4). 
+
+However, due to memory issues faced with the seqKit tool for env_nt_v4 (db2b), Mgnify (db7), GWH (db10), and NCBI nt (db1), we employed an in-house Python code for the removal of 100% duplicated sequences from these three databases. For verification that the results obtained from seqKit and the in-house code are the same, we performed an initial test for the Rfam database before applying it to the larger databases. 
+

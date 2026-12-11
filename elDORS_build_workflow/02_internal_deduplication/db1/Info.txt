@@ -1,0 +1,7 @@
+#Calculate the database statistics for db1 
+
+python3 db1_deduplication.py #you can use the same script to calculate the statistics for the database before and after the internal deduplication step
+
+#Run internal deduplication for db1
+
+python3 db1_deduplication.py -i nt_processed.fasta -o nt_processed_nodup.fasta

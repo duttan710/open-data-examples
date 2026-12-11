@@ -1,0 +1,7 @@
+#Calculate the database statistics for db2b
+
+python3 calculate_db2b_stats.py #you can use the same script to calculate the statistics for the database before and after the internal deduplication step
+
+#Run internal deduplication for db2b
+
+python3 db7_deduplication.py -i env_nt_v4_sequences_processed.fasta -o Output_non_red_db2b.fasta

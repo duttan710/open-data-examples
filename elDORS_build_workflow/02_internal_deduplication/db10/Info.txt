@@ -1,0 +1,11 @@
+#Calculate the database statistics for db10
+
+python3 calculate_db10_stats.py #you can use the same script to calculate the statistics for the database before and after the removal of seqeunces greater than 1000Mb (megabases) and also before and after the internal deduplication step
+
+#Remove  seqeunces greater than 1000Mb (megabases)
+
+python3 remove_1000Mb.py
+
+#Run internal deduplication for db10
+
+python3 db10_deduplication.py -i GWH_all_genomes_processed2.fasta -o Output_non_red_db10.fasta 

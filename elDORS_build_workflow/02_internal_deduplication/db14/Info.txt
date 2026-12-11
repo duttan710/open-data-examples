@@ -1,0 +1,3 @@
+#For db14 
+
+Since, MARSv1.0 database is already standardized and 100% duplicates removed according to Chen et al. 2024; Hence we did not run the internal deduplication step for this database
