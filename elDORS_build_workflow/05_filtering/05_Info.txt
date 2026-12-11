@@ -1,0 +1,18 @@
+#Step 05 Filtering
+#As a result of this step, only the sequences in the length range (10 <= length <= 4096) are retained for each database (db1-db14).
+#This removes excessively short fragments and overly long sequences to standardize the final curated databases.
+
+
+# The provided python script can be used for db1 (considering its large disk size)
+python3 filter_05_db1.py  # the input file is nt_processed_nodup.fasta which is the fasta file obtained after step 02_internal_deduplication
+
+# To filter a single database (db2-db14) with Run_filter.sh script (which runs the seqkit command to conduct the filtering), pass the database name (e.g., db2a, db3, db14) as the variable:
+
+bash Run_filter.sh db2a
+bash Run_filter.sh db2b
+
+# Optional: To automate this filtering across all standard sequentially-numbered databases (db1, db3-db14) in one go, you can use a loop:
+# for i in 1 {3..14}; do
+#     bash Run_filter.sh db${i}
+# done
+# (Note: db2a and db2b must be run separately or added to the loop explicitly).
