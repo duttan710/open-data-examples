@@ -1,0 +1,5 @@
+#Step 04 
+#Prepararation of elDORS_raw (v1) database
+Using the component databases db1-db14 (FILES.txt) preprae_db.sh outputs the .fasta.gz files (~9GB chunks) resulting into the elDORS_raw_v1 database and associated md5 checksum file
+
+# These files can be unzipped and merged into a single FASTA format file
