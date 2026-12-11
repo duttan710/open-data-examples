@@ -1,0 +1,14 @@
+Step 06a: Linear Clustering (80% Sequence Identity) of the Individual (component) databases db1-db14
+This step uses MMseqs2 linclust to rapidly cluster sequences at 80% identity and 80% coverage.
+
+Prerequisites:
+- MMseqs2 must be installed and accessible in your system PATH.
+- Filtered FASTA files from Step 05 must exist in their respective database folders (e.g., db1/Out_query_nonred_db1_filtered.fasta, db2/db2a/Out_query_nonred_db2a_filtered.fasta).
+
+Execution:
+Run the batch processing script from the main pipeline root directory:
+bash Run_clustering_06a.sh
+
+Output:
+The script systematically navigates into each directory (db1 through db14) and generates a final representative FASTA file inside that specific folder:
+<db_name>_lin80_final.fasta (e.g., db1/db1_lin80_final.fasta).

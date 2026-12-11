@@ -1,0 +1,18 @@
+Step 06b:  Mergeing component databases and final Clustering
+This final clustering step combines the individually clustered databases (db1 through db14, including db2a/db2b) into a single master database, and runs a global MMseqs2 linclust to eliminate remaining cross-database redundancy.
+After the completion of this step you will obtain the elDORS.fasta database (i.e. elDORS_v1.fasta)
+
+Prerequisites:
+- Step 06a must be fully complete for all databases.
+- The 15 generated <db_name>_lin80_final.fasta files must be present in their respective directories.
+- Sufficient RAM/disk space for the global temporary files (~500GB specified in the script).
+
+Execution:
+Run the master clustering script from the main pipeline root directory:
+bash Run_merge_and_cluster_06b.sh
+
+Output:
+The script will generate the final, fully curated database file in the root directory:
+- elDORS.fasta
+
+Intermediate files (master_DB, master_lin80, etc.) will also be created in the current directory during processing but can be deleted once the final FASTA is successfully verified.
